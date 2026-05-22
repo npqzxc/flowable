@@ -1,0 +1,99 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #f2f7ff 0%, #f8fcff 45%, #ebf5f8 100%);
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(0, 111, 143, 0.18);
+  --text-main: #132437;
+  --text-secondary: #5f7285;
+  --line-soft: #d9e6ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(0, 111, 143, 0.08), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(25, 147, 96, 0.08), transparent 40%);
+}
+
+.panel-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.canvas-grid {
+  min-height: 220px;
+  border: 1px dashed #86a4b7;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(247, 252, 255, 0.92));
+  padding: 16px;
+}
+
+.draggable-item {
+  cursor: grab;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+.node-card {
+  width: 180px;
+  border-radius: 10px;
+  border: 1px solid #c9dde8;
+  box-shadow: 0 8px 16px rgba(13, 46, 74, 0.06);
+  background: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.node-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(13, 46, 74, 0.12);
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .node-card {
+    width: 160px;
+  }
+
+  .canvas-grid {
+    overflow-x: auto;
+  }
+}
